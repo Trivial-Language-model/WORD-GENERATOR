@@ -1,23 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WORD GENERATOR</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102f27">
+    <meta name="description" content="2つの単語を組み合わせて、あなただけのクイズを作ろう。">
+    <title>クイズ・カスタムポーカー</title>
     <link rel="stylesheet" href="style.css">
+    <script src="words.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
+    <main class="table">
+        <header class="heading">
+            <div class="brand-mark" aria-hidden="true">✦</div>
+            <p class="eyebrow">A LITTLE GAME OF WORDS</p>
+            <h1>クイズ・カスタム<br class="mobile-break">ポーカー</h1>
+            <p class="subtitle">2つの言葉で、ひとつのクイズを。</p>
+        </header>
 
-    <h1>WORD GENERATOR</h1>
-    <p id="word-count"></p>
-
-    <div id="word-container"></div>
-
-    <button id="generate-button">単語を抽選する</button>
-
-    <script src="words.js"></script>
-    <script src="script.js"></script>
-
+        <section class="game" aria-label="単語の抽選">
+            <div class="cards" aria-live="off">
+                <article class="card" id="card-one" aria-label="1枚目">
+                    <div class="corner corner-top" aria-hidden="true"><span>Q</span><span>♠</span></div>
+                    <div class="card-content"><span class="card-label">FIRST WORD</span><strong class="word" id="word-one">？</strong><span class="card-rule" aria-hidden="true"></span></div>
+                    <div class="corner corner-bottom" aria-hidden="true"><span>Q</span><span>♠</span></div>
+                </article>
+                <div class="card-connector" aria-hidden="true">✦</div>
+                <article class="card" id="card-two" aria-label="2枚目">
+                    <div class="corner corner-top red" aria-hidden="true"><span>Q</span><span>♥</span></div>
+                    <div class="card-content"><span class="card-label">SECOND WORD</span><strong class="word" id="word-two">？</strong><span class="card-rule" aria-hidden="true"></span></div>
+                    <div class="corner corner-bottom red" aria-hidden="true"><span>Q</span><span>♥</span></div>
+                </article>
+            </div>
+            <p id="announcement" class="sr-only" aria-live="polite"></p>
+            <button id="draw-button" type="button">抽選開始</button>
+            <p class="instruction">引いた2つの言葉を使って、クイズを作ろう。</p>
+        </section>
+        <footer aria-hidden="true">♠ <span>✦</span> ♥</footer>
+    </main>
 </body>
 </html>
